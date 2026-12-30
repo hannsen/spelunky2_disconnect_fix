@@ -1,0 +1,16 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          zip spelunky2_disconnect_fix.zip patch.bat patch.ps1 README.md
+          gh release create "$GITHUB_REF_NAME" spelunky2_disconnect_fix.zip --title "$GITHUB_REF_NAME" --notes "Patcher for Spelunky 2 v1.28 (Steam build 9931159). Extract the zip and run patch.bat. Requires your own copy of the game; no game files are included."
+        env:
+          GH_TOKEN: ${{ github.token }}
